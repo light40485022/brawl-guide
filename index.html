@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="可透過替換設定與資料快速改造成不同主題的介紹網站。">
+  <meta name="theme-color" content="#5b6b8c">
+  <title>主題介紹網站</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">DISCOVER &amp; EXPLORE</p>
+        <h1 class="hero__title" id="site-title">主題介紹網站</h1>
+        <p class="hero__subtitle" id="site-subtitle">透過分類與搜尋，快速探索你感興趣的內容。</p>
+        <a class="hero__scroll-link" href="#content">探索內容 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero__decoration" aria-hidden="true">
+        <span class="hero__orb hero__orb--one"></span>
+        <span class="hero__orb hero__orb--two"></span>
+        <span class="hero__orb hero__orb--three"></span>
+      </div>
+    </header>
+
+    <main class="main-content" id="content">
+      <section class="control-section" aria-label="內容篩選與搜尋">
+        <div class="control-section__heading">
+          <div>
+            <p class="section-kicker">CONTENT LIBRARY</p>
+            <h2 class="section-title">探索所有條目</h2>
+          </div>
+          <button class="reset-button" id="reset-button" type="button">重設篩選</button>
+        </div>
+
+        <div class="control-bar">
+          <div class="category-area">
+            <p class="control-label" id="category-label">依分類瀏覽</p>
+            <div class="category-list" id="category-list" aria-labelledby="category-label"></div>
+          </div>
+
+          <div class="search-area">
+            <label class="control-label" for="search-input">搜尋條目</label>
+            <div class="search-box">
+              <span class="search-box__icon" aria-hidden="true">⌕</span>
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                placeholder="輸入標題、摘要或標籤…"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+        </div>
+
+        <p class="results-count" id="results-count" role="status" aria-live="polite">正在載入內容…</p>
+      </section>
+
+      <section class="content-section" aria-label="介紹條目">
+        <div class="card-grid" id="card-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state__icon" aria-hidden="true">⌕</span>
+          <h3 class="empty-state__title">找不到符合條件的內容</h3>
+          <p class="empty-state__text">請調整搜尋關鍵字或切換其他分類。</p>
+          <button class="empty-state__button" id="empty-reset-button" type="button">清除篩選條件</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>以清楚的內容整理，讓探索更簡單。</p>
+    </footer>
+  </div>
+
+  <div class="modal" id="detail-modal" aria-hidden="true" hidden>
+    <button class="modal__backdrop" id="modal-backdrop" type="button" aria-label="關閉詳細介紹"></button>
+    <section
+      class="modal__dialog"
+      id="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-summary"
+      tabindex="-1"
+    >
+      <button class="modal__close" id="modal-close" type="button" aria-label="關閉彈窗">
+        <span aria-hidden="true">×</span>
+      </button>
+      <div class="modal__content">
+        <div class="modal__visual" id="modal-visual"></div>
+        <div class="modal__main">
+          <span class="item-category modal__category" id="modal-category"></span>
+          <h2 class="modal__title" id="modal-title"></h2>
+          <p class="modal__summary" id="modal-summary"></p>
+          <div class="modal__body" id="modal-body"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
